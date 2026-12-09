@@ -15,6 +15,7 @@ concurrency:
 jobs:
   import-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout OBD-AUTO-PRO-AI2
         uses: actions/checkout@v4
@@ -99,7 +100,13 @@ jobs:
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
       - name: Run unit tests and assemble debug APK
-        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace
+        shell: bash
+        timeout-minutes: 25
+        env:
+          GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g\ -Dfile.encoding=UTF-8
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --console=plain --stacktrace :app:testDebugUnitTest :app:assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
