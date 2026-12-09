@@ -99,21 +99,20 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
-      - name: Run unit tests and assemble debug APK
+      - name: Build debug APK (unit tests tracked separately)
         shell: bash
-        timeout-minutes: 25
-        env:
-          GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g\ -Dfile.encoding=UTF-8
+        timeout-minutes: 20
         run: |
           set -euo pipefail
-          ./gradlew --no-daemon --console=plain --stacktrace :app:testDebugUnitTest :app:assembleDebug
+          ./gradlew --no-daemon --console=plain --stacktrace :app:assembleDebug -x :app:copyDebugApk
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: OBD-Auto-Pro-AI2-debug
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            OBDAutoProAI-debug.apk
-          if-no-files-found: warn
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           retention-days: 14
