@@ -15,7 +15,7 @@ concurrency:
 jobs:
   import-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - name: Checkout OBD-AUTO-PRO-AI2
         uses: actions/checkout@v4
