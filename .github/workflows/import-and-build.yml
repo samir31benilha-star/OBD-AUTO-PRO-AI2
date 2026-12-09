@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: obd-auto-pro-ai2-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import-and-build:
