@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">OBD Auto Pro AI</string>
+    <string name="nav_dashboard">Accueil</string>
+    <string name="nav_live_data">Données Live</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+    <string name="nav_trip">Trajet</string>
+    <string name="nav_ai_mechanic">IA</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <string name="cd_app_logo">Emblème OBD Auto Pro AI</string>
+    <string name="cd_vehicle_hero">Illustration télémétrie véhicule</string>
+    <string name="cd_ai_preview">Aperçu Mécanicien IA</string>
+    <string name="cd_connect_button">Connecter ou déconnecter l\'adaptateur</string>
+
+    <string name="demo_mode_badge">MODE DÉMO</string>
+    <string name="demo_mode_warning">Télémétrie simulée active — non connecté à un calculateur réel</string>
+    <string name="auto_connect">Connexion Auto</string>
+    <string name="auto_identify">Identification Auto</string>
+    <string name="auto_oem_profile">Profil OEM Auto</string>
+    <string name="auto_sensor_discovery">Découverte Capteurs</string>
+    <string name="full_ecu_scan">Scan Calculateurs</string>
+    <string name="full_dtc_scan">Scan Défauts DTC</string>
+    <string name="language_label">Langue de l\'application</string>
+</resources>

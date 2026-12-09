@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">OBD Auto Pro AI</string>
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_live_data">البيانات الحية</string>
+    <string name="nav_diagnostics">الأعطال</string>
+    <string name="nav_trip">الرحلة</string>
+    <string name="nav_ai_mechanic">الذكاء</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="cd_app_logo">شعار OBD Auto Pro AI</string>
+    <string name="cd_vehicle_hero">رسم بيانات المركبة</string>
+    <string name="cd_ai_preview">معاينة الميكانيكي الذكي</string>
+    <string name="cd_connect_button">توصيل أو فصل المحول</string>
+
+    <string name="demo_mode_badge">وضع المحاكاة</string>
+    <string name="demo_mode_warning">الوضع التجريبي نشط — غير متصل بوحدة تحكم حقيقية</string>
+    <string name="auto_connect">اتصال تلقائي</string>
+    <string name="auto_identify">تعريف تلقائي</string>
+    <string name="auto_oem_profile">ملف الشركة المصنعة</string>
+    <string name="auto_sensor_discovery">اكتشاف الحساسات</string>
+    <string name="full_ecu_scan">فحص الوحدات الشامل</string>
+    <string name="full_dtc_scan">فحص الأعطال الشامل</string>
+    <string name="language_label">لغة التطبيق</string>
+</resources>

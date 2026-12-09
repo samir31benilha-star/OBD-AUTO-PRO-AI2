@@ -1,0 +1,6 @@
+{
+  "name": "OBD Auto Pro AI",
+  "description": "Native Android OBD-II automotive diagnostics and real-time ELM327 telemetry app supporting Bluetooth Classic, BLE, and Wi-Fi adapters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
