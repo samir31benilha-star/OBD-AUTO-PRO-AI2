@@ -35,7 +35,10 @@ jobs:
             echo "Could not find settings.gradle.kts in source archive."
             exit 1
           fi
-          cp -a "${PROJECT_ROOT}/." .
+          tar -C "${PROJECT_ROOT}" \
+            --exclude=.git \
+            --exclude=.github/workflows/import-and-build.yml \
+            -cf - . | tar -xf - -C .
           echo "Imported project root: ${PROJECT_ROOT}"
 
       - name: Ensure Gradle wrapper exists
