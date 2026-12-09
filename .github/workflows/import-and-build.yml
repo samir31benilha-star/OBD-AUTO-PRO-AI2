@@ -1,0 +1,92 @@
+name: Import source and build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obd-auto-pro-ai2-build
+  cancel-in-progress: false
+
+jobs:
+  import-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OBD-AUTO-PRO-AI2
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import the existing project archive from OBD-AUTO-PRO-AI1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/samir31benilha-star/OBD-AUTO-PRO-AI1/main/OBD_AUTO_PRO_AI_GITHUB_READY.zip" \
+            --output /tmp/obd-source.zip
+          mkdir -p /tmp/obd-source
+          unzip -q /tmp/obd-source.zip -d /tmp/obd-source
+          PROJECT_ROOT="$(find /tmp/obd-source -type f -name settings.gradle.kts -printf '%h\n' | head -n 1)"
+          if [[ -z "${PROJECT_ROOT}" ]]; then
+            echo "Could not find settings.gradle.kts in source archive."
+            exit 1
+          fi
+          cp -a "${PROJECT_ROOT}/." .
+          echo "Imported project root: ${PROJECT_ROOT}"
+
+      - name: Ensure Gradle wrapper exists
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Generate Gradle wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f gradlew || ! -f gradle/wrapper/gradle-wrapper.jar ]]; then
+            gradle wrapper --gradle-version 9.3.1 --distribution-type bin
+          fi
+          chmod +x gradlew
+
+      - name: Commit imported Android project
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import OBD Auto Pro AI Android source [skip ci]"
+            git push
+          fi
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        shell: bash
+        run: |
+          sdkmanager "platforms;android-36" "platforms;android-36-ext1" "build-tools;36.0.0"
+
+      - name: Run unit tests and assemble debug APK
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OBD-Auto-Pro-AI2-debug
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            OBDAutoProAI-debug.apk
+          if-no-files-found: warn
+          retention-days: 14
